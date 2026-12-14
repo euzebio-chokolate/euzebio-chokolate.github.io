@@ -317,3 +317,5 @@ dialog[open] { animation: pop .25s ease; }
 /* Títulos com serifa, no clima de cafeteria */
 .hero h1, .section-title, .contact-text h3, .m-body h3, .stat-n { font-family: "Playfair Display", Georgia, serif; letter-spacing: -.01em; }
 .btn-primary, .car-btn:hover, .social a:hover, #topo { color: #fffdf9; }
+
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
