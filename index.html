@@ -1,287 +1,227 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Euzébio Oliveira — Desenvolvedor</title>
-<meta name="description" content="Portfólio de Euzébio Oliveira, graduando em Sistemas para Internet no IFAC. Projetos web, Android, Java e Python.">
-<link rel="icon" href="https://avatars.githubusercontent.com/u/122819922?v=4&s=64">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0c0f0a; --bg-2:#12170f; --card:#151b12; --line:#232c1e;
-  --text:#e7eee2; --muted:#9aa892; --accent:#b6f23d; --accent-ink:#0c0f0a;
-  --radius:14px; --max:1100px;
-}
-:root[data-theme="light"]{
-  --bg:#f6f8f3; --bg-2:#eef2e8; --card:#ffffff; --line:#dce3d4;
-  --text:#18200f; --muted:#5d6a55; --accent:#4d7c0f; --accent-ink:#ffffff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-.mono{font-family:"JetBrains Mono",monospace}
-
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{font-family:"Space Grotesk";font-weight:700;font-size:1.1rem}
-.brand span{color:var(--accent)}
-.links{display:flex;gap:22px;align-items:center;font-size:.93rem;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.theme-btn{background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
-.theme-btn:hover{border-color:var(--accent)}
-@media(max-width:640px){.links a.hide-sm{display:none}}
-
-/* hero */
-.hero{padding:96px 0 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40% -20% auto auto;width:620px;height:620px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;position:relative}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:22px}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-h1{font-family:"Space Grotesk";font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:18px}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{font-size:1.12rem;color:var(--muted);max-width:560px;margin-bottom:30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:transform .15s,border-color .15s}
-.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.avatar{width:220px;height:220px;border-radius:28px;border:1px solid var(--line);object-fit:cover;transform:rotate(3deg);box-shadow:0 20px 60px -20px color-mix(in srgb,var(--accent) 45%,transparent)}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.avatar{width:120px;height:120px;border-radius:22px;order:-1}.hero{padding-top:56px}}
-
-/* sections */
-section{padding:72px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:36px;flex-wrap:wrap}
-h2{font-family:"Space Grotesk";font-size:clamp(1.7rem,3.5vw,2.3rem);letter-spacing:-.01em}
-h2 small{display:block;font-family:"JetBrains Mono";font-size:.8rem;color:var(--accent);font-weight:400;margin-bottom:6px;letter-spacing:.04em}
-
-/* about */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
-.about p{color:var(--muted);margin-bottom:14px}
-.about p strong{color:var(--text)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.fact b{display:block;font-family:"Space Grotesk";font-size:1.8rem;color:var(--accent);line-height:1.1}
-.fact span{font-size:.85rem;color:var(--muted)}
-@media(max-width:760px){.about{grid-template-columns:1fr}}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.skill h3{font-family:"Space Grotesk";font-size:1.05rem;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:"JetBrains Mono";font-size:.76rem;padding:4px 10px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);color:var(--muted)}
-
-/* projects */
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{font:500 .85rem Inter;background:none;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px;cursor:pointer}
-.filters button.on,.filters button:hover{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
-.card.featured{grid-column:span 2;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card) 60%)}
-@media(max-width:700px){.card.featured{grid-column:auto}}
-.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.kind{font-family:"JetBrains Mono";font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
-.badge{font-size:.7rem;padding:3px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600}
-.card h3{font-family:"Space Grotesk";font-size:1.3rem;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.94rem;margin-bottom:18px;flex:1}
-.card .chips{margin-bottom:18px}
-.card .acts{display:flex;gap:16px;font-size:.88rem;font-weight:600}
-.card .acts a{display:inline-flex;align-items:center;gap:6px;color:var(--text)}
-.card .acts a:hover{color:var(--accent)}
-.card.hidden{display:none}
-
-/* contact */
-.contact{text-align:center;padding:96px 0}
-.contact p{color:var(--muted);max-width:520px;margin:12px auto 28px}
-.contact .cta{justify-content:center}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-svg{width:18px;height:18px;flex:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Euzébio Oliveira | Portfólio</title>
+  <meta name="description" content="Portfólio de Euzébio Oliveira, desenvolvedor full stack e graduando em Sistemas para Internet no IFAC. Projetos web, Android, Java e Python.">
+  <meta name="author" content="Euzébio Oliveira">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Euzébio Oliveira | Portfólio">
+  <meta property="og:description" content="Desenvolvedor full stack e graduando em Sistemas para Internet no IFAC. Veja meus projetos e habilidades.">
+  <meta property="og:url" content="https://euzebio-chokolate.github.io/">
+  <meta property="og:image" content="https://euzebio-chokolate.github.io/assets/img/projetos/sigei.webp">
+  <link rel="icon" href="./assets/img/avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@700&display=swap">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script>
+    try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="./assets/js/main.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a href="#" class="brand">euzébio<span>.</span>dev</a>
-    <div class="links">
-      <a href="#sobre" class="hide-sm">Sobre</a>
-      <a href="#skills" class="hide-sm">Habilidades</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
-      <button class="theme-btn" id="theme" aria-label="Alternar tema">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <button id="topo" type="button" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- NAVEGAÇÃO -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo"><span class="tag">&lt;</span><span class="logo-name">Euzébio Oliveira</span><span class="tag">/&gt;</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#qualificacoes">Qualificações</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+        <button class="theme-btn" id="tema" aria-label="Alternar tema claro/escuro">
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
     </div>
-  </div>
-</nav>
+  </header>
 
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <div class="tag"><i></i>Rio Branco, Acre · Aberto a oportunidades</div>
-      <h1>Olá, eu sou<br><em>Euzébio Oliveira</em></h1>
-      <p class="lead">Desenvolvedor e graduando em Sistemas para Internet no IFAC. Crio aplicações web full stack, apps Android nativos e ferramentas em Python, quase sempre para resolver problemas reais aqui da região.</p>
-      <div class="cta">
-        <a class="btn primary" href="#projetos">Ver projetos
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn" href="https://github.com/euzebio-chokolate" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
-          GitHub</a>
+  <main>
+    <!-- INÍCIO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="hello">Olá, eu sou</span>
+          <h1>Euzébio Oliveira</h1>
+          <span class="visually-hidden">Desenvolvedor Full Stack, desenvolvedor Android e graduando em Sistemas para Internet.</span>
+          <span id="digitando" class="typing" aria-hidden="true"></span>
+          <p class="muted">Estudante de Sistemas para Internet no IFAC. Gosto de construir sistemas completos, do banco de dados à interface, que resolvam problemas reais aqui do Acre.</p>
+          <span class="badge-disp"><span class="dot"></span>Aberto a novas oportunidades</span>
+          <div class="cta">
+            <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+            <a href="#contato" class="btn btn-outline">Fale comigo</a>
+          </div>
+          <div class="social">
+            <a href="https://github.com/euzebio-chokolate" target="_blank" rel="noopener" aria-label="Meu GitHub">
+              <svg viewBox="0 0 24 24" class="fill"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="blob"><img src="./assets/img/avatar.jpg" alt="Foto de Euzébio Oliveira" width="460" height="460"></div>
+          <span class="float f1"><img src="./assets/img/skills/java.svg" alt="">Java</span>
+          <span class="float f2"><img src="./assets/img/skills/angular.svg" alt="">Angular</span>
+          <span class="float f3"><img src="./assets/img/skills/android.svg" alt="">Android</span>
+        </div>
       </div>
-    </div>
-    <img class="avatar" src="https://avatars.githubusercontent.com/u/122819922?v=4" alt="Foto de Euzébio Oliveira">
-  </div>
-</header>
+    </section>
 
-<section id="sobre">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2><small>01 / sobre</small>Um pouco sobre mim</h2></div>
-    <div class="about">
-      <div class="reveal">
-        <p>Sou estudante de <strong>Sistemas para Internet no Instituto Federal do Acre (IFAC)</strong> e gosto de construir software do começo ao fim: banco de dados, API, interface e publicação.</p>
-        <p>Meu projeto mais importante é o <strong>SIGEI</strong>, meu TCC, uma plataforma que reúne as informações das escolas indígenas do Acre num mapa público e num painel administrativo. Também desenvolvo apps Android nativos em Java, como o <strong>Saúde Fácil</strong>, que mostra as unidades de saúde de Rio Branco e traça a rota até elas.</p>
-        <p>Fora isso, gosto de jogos, algoritmos e de usar IA local para automatizar tarefas do dia a dia.</p>
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Sobre Mim</h2>
+          <span class="section-desc">Quem sou e o que faço</span>
+        </div>
+        <div class="about reveal">
+          <p class="muted">Sou desenvolvedor <strong>full stack</strong> e graduando em <strong>Sistemas para Internet no Instituto Federal do Acre (IFAC)</strong>. Trabalho com APIs em <strong>Java e Spring Boot</strong>, interfaces em <strong>Angular e React</strong>, bancos relacionais como <strong>PostgreSQL</strong> e apps <strong>Android nativos em Java</strong>.</p>
+          <p class="muted">Meu principal projeto é o <strong>SIGEI</strong>, meu TCC, que reúne as informações das escolas indígenas do Acre num mapa público e num painel administrativo. Também gosto de jogos, algoritmos e de usar IA local para automatizar tarefas.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><span class="stat-n" data-count="14">14</span><span>repositórios no GitHub</span></div>
+          <div class="stat"><span class="stat-n" data-count="12">12</span><span>projetos publicados</span></div>
+          <div class="stat"><span class="stat-n">2023</span><span>programando desde</span></div>
+        </div>
       </div>
-      <div class="facts reveal">
-        <div class="fact"><b>14+</b><span>repositórios públicos</span></div>
-        <div class="fact"><b>5</b><span>linguagens no dia a dia</span></div>
-        <div class="fact"><b>3</b><span>projetos no ar</span></div>
-        <div class="fact"><b>IFAC</b><span>Sistemas para Internet</span></div>
+    </section>
+
+    <!-- QUALIFICAÇÕES -->
+    <section id="qualificacoes">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Qualificações</h2>
+          <span class="section-desc">Formação e trajetória</span>
+        </div>
+        <div class="tabs reveal" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="educacao">
+            <svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Educação
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="trajetoria">
+            <svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Trajetória
+          </button>
+        </div>
+
+        <div class="timeline active reveal" id="educacao">
+          <div class="tl-item">
+            <div class="tl-card">
+              <h3>Instituto Federal do Acre (IFAC)</h3>
+              <span class="tl-sub">Tecnólogo em Sistemas para Internet</span>
+              <span class="tl-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Em andamento</span>
+              <p>TCC: SIGEI, sistema de gerenciamento das escolas indígenas do Acre.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline reveal" id="trajetoria">
+          <div class="tl-item">
+            <div class="tl-card">
+              <h3>TCC, Android e IA</h3>
+              <span class="tl-sub">SIGEI, Saúde Fácil, Slide8, 8 Rainhas</span>
+              <span class="tl-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2026</span>
+              <p>Sistema full stack com Spring Boot, Angular e PostgreSQL; apps Android nativos; automação com IA local.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-card">
+              <h3>Web full stack e dados</h3>
+              <span class="tl-sub">TriHardware, Animes Burger, Power BI</span>
+              <span class="tl-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2025</span>
+              <p>Aplicações com React, Node.js e MongoDB, POO em Java e análise de dados com Python e Power BI.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-card">
+              <h3>Primeiros projetos</h3>
+              <span class="tl-sub">Pong em Python, Sett the Boss</span>
+              <span class="tl-date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>2023 – 2024</span>
+              <p>Início no GitHub com HTML, CSS, JavaScript, C++ e Python.</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2><small>02 / habilidades</small>Com o que eu trabalho</h2></div>
-    <div class="skills">
-      <div class="skill reveal"><h3>Front-end</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Angular</span><span class="chip">React</span><span class="chip">Vite</span></div></div>
-      <div class="skill reveal"><h3>Back-end</h3><div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">C++</span></div></div>
-      <div class="skill reveal"><h3>Dados</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">Power BI</span></div></div>
-      <div class="skill reveal"><h3>Mobile & ferramentas</h3><div class="chips"><span class="chip">Android (Java)</span><span class="chip">MapLibre</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Vercel</span><span class="chip">Ollama</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="projetos">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2><small>03 / projetos</small>O que eu já construí</h2>
-      <div class="filters" id="filters">
-        <button class="on" data-f="all">Todos</button>
-        <button data-f="web">Web</button>
-        <button data-f="mobile">Mobile</button>
-        <button data-f="python">Python / IA</button>
-        <button data-f="games">Jogos</button>
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Habilidades</h2>
+          <span class="section-desc">Tecnologias que uso no dia a dia</span>
+        </div>
+        <div class="skills" id="skills"></div>
       </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Projetos</h2>
+          <span class="section-desc">Projetos que desenvolvi</span>
+        </div>
+        <div class="carousel reveal">
+          <button class="car-btn prev" aria-label="Projetos anteriores"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="track" id="track"></div>
+          <button class="car-btn next" aria-label="Próximos projetos"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <div class="dots" id="dots"></div>
+        <div class="center">
+          <a class="btn btn-outline" href="https://github.com/euzebio-chokolate?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Contato</h2>
+          <span class="section-desc">Vamos conversar?</span>
+        </div>
+        <div class="contact reveal">
+          <div class="contact-text">
+            <h3>Tem uma vaga, um projeto ou uma ideia?</h3>
+            <p class="muted">Estou aberto a estágios, oportunidades e parcerias. Me chama no GitHub ou dá uma olhada nos meus repositórios.</p>
+          </div>
+          <a class="contact-card" href="https://github.com/euzebio-chokolate" target="_blank" rel="noopener">
+            <span class="cc-icon"><img src="./assets/img/skills/github.svg" class="mono" alt=""></span>
+            <span><strong>GitHub</strong><small>github.com/euzebio-chokolate</small></span>
+            <svg viewBox="0 0 24 24" class="cc-arrow"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="logo light"><span class="tag">&lt;</span><span class="logo-name">Euzébio Oliveira</span><span class="tag">/&gt;</span></span>
+      <nav>
+        <a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
+      </nav>
+      <small>© <span id="ano"></span> Euzébio Oliveira. Todos os direitos reservados.</small>
     </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
+  </footer>
 
-<section id="contato" class="contact">
-  <div class="wrap reveal">
-    <h2><small>04 / contato</small>Vamos conversar?</h2>
-    <p>Estou aberto a estágios, oportunidades e parcerias em projetos. O jeito mais rápido de me achar é pelo GitHub.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/euzebio-chokolate" target="_blank" rel="noopener">github.com/euzebio-chokolate</a>
-    </div>
-  </div>
-</section>
+  <!-- Modal de detalhes do projeto -->
+  <dialog id="modal">
+    <button class="modal-close" aria-label="Fechar">✕</button>
+    <div id="modal-body"></div>
+  </dialog>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="y"></span> Euzébio Oliveira</span>
-    <span class="mono">feito com HTML, CSS e JS</span>
-  </div>
-</footer>
-
-<script>
-const GH = "https://github.com/euzebio-chokolate/";
-const projects = [
-  {name:"SIGEI", kind:"TCC · Full stack", cat:"web", featured:true,
-   desc:"Sistema de Gerenciamento Escolar Indígena: mapa público georreferenciado das escolas indígenas do Acre e área administrativa com cadastro em etapas, histórico anual de matrículas e dashboard de indicadores.",
-   tech:["Java","Spring Boot","Angular","TypeScript","PostgreSQL","Docker"], repo:"SIGEI", live:"https://sigei-coral.vercel.app"},
-  {name:"Saúde Fácil", kind:"App Android", cat:"mobile",
-   desc:"App nativo que mostra hospitais, UPAs e postos de Rio Branco no mapa, acompanha a localização em tempo real e traça a rota até a unidade escolhida.",
-   tech:["Java","Android","MapLibre","SQLite"], repo:"Saude-facil-app"},
-  {name:"Slide8", kind:"Jogo Android", cat:"mobile games",
-   desc:"Quebra-cabeça deslizante 3×3 com peças arrastáveis, animações, cronômetro e contador de movimentos. Funciona offline e usa apenas o SDK do Android.",
-   tech:["Java","Android SDK"], repo:"Slide8-game"},
-  {name:"TriHardware", kind:"Web app", cat:"web",
-   desc:"Comparador de preços de peças de computador em várias lojas online, com busca, lista de preços por loja e link direto para o produto.",
-   tech:["React","Vite","Node.js","MongoDB"], repo:"Projeto-CE"},
-  {name:"Animes Burger", kind:"Web app", cat:"web",
-   desc:"Site de hamburgueria temática de animes, com front-end e back-end separados e deploy na Vercel.",
-   tech:["JavaScript","Node.js","CSS"], repo:"Animes-Burger", live:"https://animes-burger.vercel.app"},
-  {name:"Monitor de Notícias com IA", kind:"Automação", cat:"python",
-   desc:"Coleta notícias do Google Alerts via RSS, extrai o conteúdo, classifica o risco com uma IA local (Ollama) e gera um relatório em PDF.",
-   tech:["Python","Ollama","BeautifulSoup","ReportLab"], repo:"Resumo-de-dados-RSS-com-IA"},
-  {name:"8 Rainhas com IA", kind:"Algoritmo genético", cat:"python",
-   desc:"Resolve o problema das 8 rainhas com um algoritmo genético: população, função de aptidão por número de ataques, seleção e mutação.",
-   tech:["Python","IA"], repo:"8-rainhas-IA"},
-  {name:"Olimpíadas no Power BI", kind:"BI / Dados", cat:"python",
-   desc:"Projeto de Banco de Dados II: tratamento de dados históricos dos Jogos Olímpicos com scripts Python e painel no Power BI.",
-   tech:["Python","SQL","Power BI"], repo:"Avaliacao-BDII-PowerBI-"},
-  {name:"Jogo da Palavra", kind:"Jogo web", cat:"web games",
-   desc:"Jogo de adivinhar palavras feito com JavaScript puro, jogável direto no navegador.",
-   tech:["HTML","CSS","JavaScript"], repo:"Jogo-palavra-JS", live:"https://euzebio-chokolate.github.io/Jogo-palavra-JS/"},
-  {name:"Sett the Boss", kind:"Site temático", cat:"web",
-   desc:"Site sobre o campeão Sett, com páginas de história, habilidades, builds e skins.",
-   tech:["HTML","CSS","JavaScript"], repo:"Sett-the-Boss-", live:"https://euzebio-chokolate.github.io/Sett-the-Boss-/"},
-  {name:"Sistema de Biblioteca", kind:"Java · POO", cat:"web",
-   desc:"Aplicação de console para cadastro de livros e leitores e controle de empréstimos e devoluções, aplicando encapsulamento e organização em pacotes.",
-   tech:["Java","POO"], repo:"Sistema-de-Biblioteca-em-Java-Atividade-POO"},
-  {name:"Pong em Python", kind:"Jogo desktop", cat:"python games",
-   desc:"O clássico Pong para dois jogadores, com placar na tela e histórico de partidas salvo em arquivo.",
-   tech:["Python","pygame"], repo:"jogo-pong-em-python"},
-];
-
-const ico = {
-  gh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>',
-  live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>'
-};
-document.getElementById("grid").innerHTML = projects.map(p => `
-  <article class="card reveal${p.featured?" featured":""}" data-cat="${p.cat}">
-    <div class="top"><span class="kind">${p.kind}</span>${p.featured?'<span class="badge">Destaque</span>':p.live?'<span class="badge">No ar</span>':""}</div>
-    <h3>${p.name}</h3>
-    <p>${p.desc}</p>
-    <div class="chips">${p.tech.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
-    <div class="acts">
-      <a href="${GH+p.repo}" target="_blank" rel="noopener">${ico.gh}Código</a>
-      ${p.live?`<a href="${p.live}" target="_blank" rel="noopener">${ico.live}Ver online</a>`:""}
-    </div>
-  </article>`).join("");
-
-document.getElementById("filters").addEventListener("click", e => {
-  const b = e.target.closest("button"); if(!b) return;
-  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
-  const f = b.dataset.f;
-  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hidden", f!=="all" && !c.dataset.cat.split(" ").includes(f)));
-});
-
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-const root = document.documentElement, KEY = "theme";
-try { const s = localStorage.getItem(KEY); if(s) root.dataset.theme = s; else if(matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light"; } catch(e){}
-document.getElementById("theme").onclick = () => {
-  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-  try { localStorage.setItem(KEY, root.dataset.theme); } catch(e){}
-};
-document.getElementById("y").textContent = new Date().getFullYear();
-</script>
 </body>
 </html>
