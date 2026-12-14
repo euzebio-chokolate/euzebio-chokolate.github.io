@@ -160,13 +160,6 @@ const menuBtn = $("#menu-btn"), links = $("#nav-links");
 menuBtn.onclick = () => { const o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); };
 $$("a", links).forEach(a => a.onclick = () => links.classList.remove("open"));
 
-/* Tema claro/escuro */
-$("#tema").onclick = () => {
-  const root = document.documentElement;
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  try { localStorage.setItem("tema", root.dataset.theme); } catch (e) {}
-};
-
 /* Voltar ao topo + link ativo no menu */
 const topo = $("#topo");
 topo.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
